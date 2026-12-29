@@ -4,7 +4,7 @@
 const birthday = {
   name: 'Siham Hassan Mohamud',
   nickname: 'Bintu Mathaal',
-  date: '30 December 2026',
+  date: '31 December 2026',
   sender: 'Always yours',
   intro: 'Of all the days on the calendar, this is the one that gave me you. I made you a little place to come back to whenever you want to feel how much I love you.',
   introSo: 'Dhalasho wacan, my soulemate. i love so much.',
