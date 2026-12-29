@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#fff2ef">
+  <meta name="robots" content="noindex,nofollow">
+  <title>A birthday letter</title>
+  <link rel="stylesheet" href="css/style.css">
+  <script defer src="js/script.js"></script>
+</head>
+<body>
+  <svg aria-hidden="true" class="symbols" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="heart" viewBox="0 0 32 32"><path d="M16 28C13 26 2 18 2 10.5 2 2 12 1 16 9 20 1 30 2 30 10.5 30 18 19 26 16 28Z"/></symbol>
+    <symbol id="arrow" viewBox="0 0 24 24"><path d="M2 12h19m-7-7 7 7-7 7"/></symbol>
+    <symbol id="note" viewBox="0 0 24 24"><path d="M9 17V5l12-3v12M9 9l12-3"/><ellipse cx="5.5" cy="18" rx="3.5" ry="3" fill="currentColor"/><ellipse cx="17.5" cy="15" rx="3.5" ry="3" fill="currentColor"/></symbol>
+    <symbol id="close" viewBox="0 0 24 24"><path d="m5 5 14 14M5 19 19 5"/></symbol>
+  </svg>
+  <canvas id="effects" aria-hidden="true"></canvas>
+  <div id="petals" aria-hidden="true"></div>
+
+  <aside class="player" aria-label="Background music">
+    <div class="playerRow">
+      <button id="music"><svg aria-hidden="true"><use href="#note"/></svg><span>Play music</span></button>
+      <button id="options" aria-label="Music settings" aria-expanded="false" aria-controls="settings">
+        <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 10l6 6 6-6"/></svg>
+      </button>
+    </div>
+    <div id="settings" hidden>
+      <label for="volume">Volume</label>
+      <input id="volume" type="range" min="0" max="1" step=".05" value=".55">
+      <button id="mute">Mute</button>
+      <button id="choose">Choose a song</button>
+      <input type="file" accept="audio/*" hidden id="song">
+      <span role="status" id="audioInfo"></span>
+    </div>
+    <audio preload="none" loop id="track"></audio>
+  </aside>
+
+  <header class="cover" id="cover">
+    <div class="brand"><svg aria-hidden="true"><use href="#heart"/></svg> <span>With love</span></div>
+    <div class="invitation">
+      <div class="eyebrow date" data-field="date"></div>
+      <h1>Happy Birthday,<span class="script"><span data-field="first"></span><svg aria-hidden="true" viewBox="0 0 60 60"><path d="M15 51Q-2 21 10 15Q19 11 23 29Q38 -2 48 9Q57 20 15 51Z"/></svg></span></h1>
+      <div class="mail" aria-hidden="true">
+        <div class="slip">My love</div><div class="flap"></div>
+        <img src="assets/images/envelope.webp" width="1200" height="600" alt="" fetchpriority="high">
+      </div>
+      <p>A little surprise for you, <em data-field="nickname"></em>.</p>
+      <button id="open" class="primary">Open Your Surprise <svg aria-hidden="true"><use href="#arrow"/></svg></button>
+    </div>
+    <noscript>Please turn on JavaScript to open this birthday letter.</noscript>
+  </header>
+
+  <main hidden>
+    <section class="hero">
+      <div class="heroText">
+        <p class="eyebrow" data-field="date"></p>
+        <h2 tabindex="-1" id="hello">Happy Birthday,<br><span class="script">my love</span></h2>
+        <p class="name" data-field="name"></p>
+        <p class="lead" data-field="intro"></p>
+        <p class="somali" lang="so" data-field="introSo"></p>
+        <a class="primary" href="#wish">Make a wish <svg aria-hidden="true" class="down"><use href="#arrow"/></svg></a>
+      </div>
+      <figure class="portrait"><img id="heroImage" alt=""><figcaption data-field="nickname"></figcaption></figure>
+    </section>
+
+    <section class="wine" id="wish">
+      <div class="reveal">
+        <p class="eyebrow">A wish for you</p>
+        <h2>Close your <em>eyes</em></h2>
+        <p>Think of something you want just for yourself.</p>
+        <div class="cake" role="img" aria-label="Pink birthday cake with five glowing candles">
+          <div class="stand"></div>
+          <div class="tier bottom"></div><div class="tier top"></div>
+          <div class="candles" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+        </div>
+        <button id="blow" class="primary light">Blow out the candles</button>
+        <p id="wishText" role="status"></p>
+      </div>
+    </section>
+
+    <section id="album">
+      <div class="reveal">
+        <p class="eyebrow">Our little album</p>
+        <h2>Things that remind me <em>of you</em></h2>
+        <p>Open any picture to read the thought behind it.</p>
+        <div class="gallery"></div>
+      </div>
+    </section>
+
+    <section id="letter">
+      <div class="reveal">
+        <p class="eyebrow">In my own words</p>
+        <h2>A letter for <em data-field="first"></em></h2>
+        <div id="sealed">
+          <div class="mail" aria-hidden="true"><div class="slip">For you</div><div class="flap"></div><img loading="lazy" src="assets/images/envelope.webp" alt=""></div>
+          <button id="read" class="primary">Read My Heart <svg aria-hidden="true"><use href="#heart"/></svg></button>
+        </div>
+        <article class="paper" hidden>
+          <div class="paperHead"><span data-field="date"></span><button id="typeControl">Show full letter</button></div>
+          <h3 tabindex="-1">My dearest <span data-field="nickname"></span>,</h3>
+          <div id="letterBody"></div>
+          <p class="signature" data-field="sender"></p>
+        </article>
+      </div>
+    </section>
+
+    <section id="reasons">
+      <div class="reveal">
+        <p class="eyebrow">Just between us</p>
+        <h2>Why I love <em>you</em></h2>
+        <p>Tap a heart to open a note.</p>
+        <div id="notes"></div>
+      </div>
+    </section>
+
+    <section id="surprise">
+      <div class="reveal">
+        <p class="eyebrow"><span>For my <span data-field="nickname"></span></span></p>
+        <h2>One more <em>surprise</em></h2>
+        <div class="present" aria-hidden="true">
+          <div class="giftHeart">♥</div>
+          <div class="box"></div><div class="lid"><i></i></div>
+        </div>
+        <div id="secret" aria-live="polite"></div>
+        <button class="primary" id="gift">Open your gift <svg aria-hidden="true"><use href="#heart"/></svg></button>
+      </div>
+    </section>
+
+    <section id="end" class="wine">
+      <div class="reveal">
+        <svg class="beat" aria-hidden="true"><use href="#heart"/></svg>
+        <p class="eyebrow" lang="so">Dhalasho wacan</p>
+        <h2>Happy Birthday,<br><span class="script" data-field="first"></span></h2>
+        <p class="lead" data-field="final"></p>
+        <p class="somali" lang="so" data-field="finalSo"></p>
+        <p class="signature" data-field="sender"></p>
+        <button id="again">Experience it again <span aria-hidden="true">↻</span></button>
+      </div>
+    </section>
+  </main>
+
+  <dialog aria-label="Photo album" id="viewer">
+    <button class="close" aria-label="Close picture"><svg aria-hidden="true"><use href="#close"/></svg></button>
+    <figure><img alt=""><figcaption id="caption"></figcaption></figure>
+    <div class="controls">
+      <button id="previous" aria-label="Previous picture"><svg aria-hidden="true"><use href="#arrow"/></svg></button>
+      <span id="count" aria-live="polite"></span>
+      <button id="next" aria-label="Next picture"><svg aria-hidden="true"><use href="#arrow"/></svg></button>
+    </div>
+  </dialog>
+</body>
+</html>
